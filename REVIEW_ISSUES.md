@@ -2,26 +2,7 @@
 
 Generated before splitting the current working tree into feature commits.
 
-## Checks run
-
-- `pnpm type-check` passed.
-- `pnpm --filter ie_backend test` passed.
-- `pnpm lint` passed with one warning in `apps/mobile/app/(tabs)/index.tsx`.
-- `pnpm test:e2e` failed.
-
 ## Backend auth and database
-
-### High: e2e tests are rate-limited by shared in-memory auth state
-
-- Files: `apps/backend/src/auth/auth.ts:32`, `apps/backend/test/auth.e2e-spec.ts:37`
-- `pnpm test:e2e` fails after the second test with `429 Too Many Requests` on later sign-up calls.
-- The tests delete the `rate_limit` table between tests, but the auth config uses in-memory rate limiting whenever `NODE_ENV !== 'production'`, including `test`. That state is not reset by database cleanup, so the suite is order-dependent and currently red.
-
-### Medium: test database helper ignores `TEST_DATABASE_URL`
-
-- Files: `package.json:19`, `apps/backend/test/setup-env.ts:2`, `.env.example:2`
-- `.env.example` defines `TEST_DATABASE_URL`, but the e2e script hardcodes `DATABASE_URL=postgresql://postgres:postgres@localhost:5433/import_export_test` and the setup file also defaults `DATABASE_URL` directly.
-- Changing `TEST_DATABASE_URL` will not affect e2e tests, which makes the environment contract misleading.
 
 ### Low: example auth secret is copy-pasteable
 

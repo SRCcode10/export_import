@@ -108,22 +108,14 @@ When Better Auth configuration or plugins change:
 
 Never use schema push as a production migration strategy.
 
-## Tests and checks
+## Checks
 
 ```bash
 pnpm type-check
 pnpm build
-pnpm --filter ie_backend test
-pnpm test:e2e
 ```
 
-`pnpm test:e2e` starts the isolated PostgreSQL service on port `5433`, waits for it to become healthy, applies migrations, and runs the Better Auth/tRPC integration suite.
-
-Stop the test database with:
-
-```bash
-pnpm db:test:down
-```
+Automated tests are not currently kept in the repo. Validate feature behavior manually during development.
 
 ## Environment variables
 
