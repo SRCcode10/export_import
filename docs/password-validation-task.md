@@ -15,11 +15,11 @@ The UI must show clear password error messages to the user before submitting.
 
 ## Start From The Right Branch
 
-Start from the branch that contains the current auth/login work. Do not start from an old branch that does not have Better Auth, `packages/db`, or the mobile auth screens.
+Start from `develop`. Do not start from `master` or an old feature branch, because `develop` is the branch that contains the current auth/login work, Better Auth setup, `packages/db`, and the mobile auth screens.
 
 ```bash
 git fetch
-git checkout <base-branch-with-auth-work>
+git checkout develop
 git pull
 git checkout -b feature/password-validation
 ```
@@ -292,7 +292,7 @@ Push your branch:
 git push -u origin feature/password-validation
 ```
 
-Open a pull request into the base branch that contains the auth work.
+Open a pull request into `develop`.
 
 In the PR description, include:
 
