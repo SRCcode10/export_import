@@ -1,8 +1,14 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { AppModule } from './app.module.js';
+import { getEnvironment } from './config/env.js';
+import { configureHttpApplication } from './configure-http.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
+  const environment = getEnvironment();
+  const app = await NestFactory.create(AppModule, { bodyParser: false });
+  configureHttpApplication(app);
+
+  app.enableShutdownHooks();
+  await app.listen(environment.PORT);
 }
-bootstrap();
+void bootstrap();
