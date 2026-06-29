@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { TrpcService } from './trpc.service';
-import { TrpcController } from './trpc.controller';
+import { TrpcService } from './trpc.service.js';
+import { TrpcController } from './trpc.controller.js';
 
 @Module({
   providers: [TrpcService],
