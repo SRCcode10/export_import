@@ -4,10 +4,21 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "turbo test",
     "dev": "turbo dev",
     "build": "turbo build",
-    "lint": "turbo lint"
+    "lint": "turbo lint",
+    "type-check": "turbo type-check",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @importexport/db db:generate",
+    "db:migrate": "pnpm --filter @importexport/db db:migrate",
+    "db:studio": "pnpm --filter @importexport/db db:studio",
+    "db:test:up": "docker compose --profile test up -d postgres-test",
+    "db:test:down": "docker compose --profile test stop postgres-test",
+    "auth:schema": "pnpm --filter ie_backend auth:schema",
+    "auth:seed-admin": "pnpm --filter ie_backend auth:seed-admin",
+    "test:e2e": "docker compose --profile test up -d --wait postgres-test && DATABASE_URL=postgresql://postgres:postgres@localhost:5433/import_export_test pnpm db:migrate && pnpm --filter ie_backend test:e2e"
   },
   "keywords": [],
   "author": "",
