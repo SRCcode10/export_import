@@ -1,7 +1,6 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack, router, useSegments } from 'expo-router';
+import { Redirect, Stack, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import 'react-native-reanimated';
 
@@ -14,22 +13,20 @@ function AuthenticatedNavigator() {
   const segments = useSegments();
   const isAuthRoute = segments[0] === '(auth)';
 
-  useEffect(() => {
-    if (isPending) return;
-
-    if (!session && !isAuthRoute) {
-      router.replace('/(auth)/login');
-    } else if (session && isAuthRoute) {
-      router.replace('/(tabs)');
-    }
-  }, [isAuthRoute, isPending, session]);
-
   if (isPending) {
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" />
       </View>
     );
+  }
+
+  if (!session && !isAuthRoute) {
+    return <Redirect href="/(auth)/login" />;
+  }
+
+  if (session && isAuthRoute) {
+    return <Redirect href="/(tabs)" />;
   }
 
   return (

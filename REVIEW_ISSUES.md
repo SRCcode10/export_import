@@ -28,14 +28,6 @@ Generated before splitting the current working tree into feature commits.
 - File: `.env.example:3`
 - The example contains a valid-looking Better Auth secret. The README says to replace it, but it is safer to use a clearly fake placeholder and document the length requirement.
 
-## Mobile authentication
-
-### Medium: auth redirects render protected routes for one frame
-
-- File: `apps/mobile/app/_layout.tsx:17`
-- Redirects happen in `useEffect`, after the navigator renders both `(auth)` and `(tabs)`.
-- An unauthenticated launch can briefly render protected screens before the replacement navigation runs.
-
 ## Mobile marketplace and shipments UI
 
 ### Medium: home search field does not filter or query anything
