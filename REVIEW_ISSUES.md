@@ -30,12 +30,6 @@ Generated before splitting the current working tree into feature commits.
 
 ## Mobile authentication
 
-### Medium: local sign-out writes JSON strings instead of deleting SecureStore entries
-
-- File: `apps/mobile/utils/auth-session.tsx:20`
-- `clearLocalSession` writes `'{}'` into `import-export_cookie` and `import-export_session_data`.
-- If Better Auth expects absent keys or a specific serialized shape, this can leave malformed local state behind. Deleting the keys is safer and clearer.
-
 ### Medium: auth redirects render protected routes for one frame
 
 - File: `apps/mobile/app/_layout.tsx:17`

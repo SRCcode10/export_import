@@ -20,8 +20,8 @@ export function AuthSessionProvider({ children }: { children: React.ReactNode })
   const clearLocalSession = useCallback(async () => {
     setForcedSignedOut(true);
     await Promise.all([
-      SecureStore.setItemAsync('import-export_cookie', '{}'),
-      SecureStore.setItemAsync('import-export_session_data', '{}'),
+      SecureStore.deleteItemAsync('import-export_cookie'),
+      SecureStore.deleteItemAsync('import-export_session_data'),
     ]);
   }, []);
 
